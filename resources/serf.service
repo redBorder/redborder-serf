@@ -1,6 +1,7 @@
 [Unit]
 Description=cluster deployment system
-After=network.target
+After=network-online.target
+Wants=network-online.target 
 
 [Service]
 ExecStart=/usr/bin/serf agent -config-dir /etc/serf
@@ -8,7 +9,8 @@ ExecReload=/bin/kill -HUP $MAINPID
 KillSignal=SIGINT
 User=root
 TimeoutStartSec=60
-Restart=always
+Restart=on-failure
+RestartSec=5
 
 [Install]
 WantedBy=multi-user.target
