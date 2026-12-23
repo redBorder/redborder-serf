@@ -83,7 +83,7 @@ function usage() {
 SERF_BIN=serf
 HOSTNAME=$(hostname -s)
 CANDIDATES_TAG="mode=chef|full"
-READY_TAG="consul=ready"
+READY_TAG="cluster=ready"
 LEADER_TAG="leader=wait"
 LEADER_SCRIPT=""
 FOLLOWER_SCRIPT=""
